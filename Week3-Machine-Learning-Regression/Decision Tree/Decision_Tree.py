@@ -1,4 +1,5 @@
 import pandas as pd;
+import pickle;
 from sklearn.model_selection import train_test_split;
 #refer https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html in google search.
 from sklearn.tree import DecisionTreeRegressor;
@@ -37,6 +38,19 @@ y_pred = regressor.predict(x_test);
 r_score = r2_score(y_test,y_pred);
 
 print(r_score);
+
+#Save Model File Path
+filename = "Week3-Machine-Learning-Regression/Decision Tree/finalised_model_Decision_Tree.sav"
+
+#save model as file.
+pickle.dump(regressor,open(filename,"wb"));
+
+#load model for testing.
+load_model = pickle.load(open(filename,'rb'));
+
+result = load_model.predict([[153441.51,101145.55,407934.54,1,0]]);
+
+print(result);
 
 
 

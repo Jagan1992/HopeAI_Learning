@@ -1,0 +1,8 @@
+Random Forest Algorithm is also known as Ensemble Learning or Bagging or Bootstrap Aggregation or Random Feature Selection.
+
+Random Forest is used to create 'n' no of trees based on the data and It is used to create different types of sets or features(output) 
+for the data from that it will select and return the best set from the output.
+
+Ex - the different sets - 9.5,8.5,9.5,7.8,9.5
+
+from the above set it will return the 9.5 as a output.

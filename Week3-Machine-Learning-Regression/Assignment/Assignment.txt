@@ -1,0 +1,30 @@
+
+1) Identify your problem statement - 
+    
+    1) Regression
+    2) Supervised Learning
+    3) Machine Learning
+
+2) Tell basic info about the dataset (Total number of rows, columns)
+
+     input - [["age","bmi","children","sex_male","smoker_yes"]]
+
+     output - [["charges"]]
+
+3)  Mention the pre-processing method if you’re doing any (like converting string to number – nominal data)
+
+    As per the dataset we are getting two colmuns - 'sex' and 'smoker' as nominal data so we need to convert the following columns to 0 and 1
+
+4) Develop a good model with r2_score. You can use any machine learning algorithm; you can create many models. 
+   Finally, you have to come up with final model 
+
+   the R2_Score of the Decision Tree is - 0.8858482559667264 based on the R2_Score value we have finalised the following model
+   - 'finalised_model_Insurance_Charges_Decision_Tree.sav'
+
+5) All the research values (r2_score of the models) should be documented.(You can make tabulation or screenshot of the results)
+   
+   All the values and R2_Score of all the models are documented.
+
+6) Mention your final model, justify why u have chosen the same -  
+the R2_Score of the Decision Tree is - 0.8858482559667264 based on the R2_Score value we have finalised the following model
+- 'finalised_model_Insurance_Charges_Decision_Tree.sav'

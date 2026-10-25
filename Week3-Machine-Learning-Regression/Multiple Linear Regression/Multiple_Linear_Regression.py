@@ -21,6 +21,7 @@ dependent = dataset[["Profit"]];
 #Output.
 x_train,x_test,y_train,y_test = train_test_split(independent,dependent,test_size=0.30,random_state=0);
 
+#regressor = LinearRegression(fit_intercept=True,copy_X=True,n_jobs=None,positive=False);
 regressor = LinearRegression();
 
 regressor.fit(x_train,y_train);
@@ -39,7 +40,7 @@ r_score = r2_score(y_test,y_pred);
 
 print(r_score);
 
-#Save Model.
+#Save Model File Path.
 filename = "Week3-Machine-Learning-Regression/Multiple Linear Regression/finalised_model_multiple_linear.sav";
 
 #save model as file.
