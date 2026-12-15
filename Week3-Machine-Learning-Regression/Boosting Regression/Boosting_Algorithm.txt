@@ -1,0 +1,6 @@
+
+Different types of Boosting Algorithm 
+
+1) AdaBoosting
+2) XG Boosting
+3) LG Boosting
