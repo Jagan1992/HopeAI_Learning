@@ -1,0 +1,77 @@
+import pandas as pd;
+from sklearn.model_selection import train_test_split;
+from sklearn.preprocessing import StandardScaler;
+from sklearn.model_selection import GridSearchCV;
+from sklearn.metrics import r2_score;
+from sklearn.svm import SVR;
+
+dataset = pd.read_csv("Week3-Machine-Learning-Regression/Cross Validation/GridSearch/insurance_pre.csv");
+
+#it contains some categorical data we need to use nominal data for one hot encoding for multiple column expansion.
+#dataset = pd.get_dummies(dataset).astype(int);
+dataset = pd.get_dummies(dataset,drop_first=True).astype(int);
+
+
+#extracting the input values from dataset.
+independent = dataset[["age","bmi","children","sex_male","smoker_yes"]];
+
+#extracting the output values from dataset.
+dependent = dataset["charges"];
+
+#Split into training set and test
+x_train,x_test,y_train,y_test =  train_test_split(independent,dependent,test_size=1/3,random_state=0);
+
+#Standardisation
+sc = StandardScaler();
+x_train = sc.fit_transform(x_train);
+x_test = sc.transform(x_test);
+
+#GridSearch with SVR.
+param_grid = {'kernel':['rbf','sigmoid','poly','linear'],'gamma':['auto','scale'],
+            'C':[10,100,1000,2000,3000]};
+
+grid = GridSearchCV(SVR(),param_grid,refit=True,verbose=3,n_jobs=-1);
+
+#fitting the model for grid search
+grid.fit(x_train,y_train);
+
+#print best param after tuning
+re = grid.cv_results_;
+
+#print(results of grid search)
+grid_predictions = grid.predict(x_test);
+
+#print r2Score report
+r_score = r2_score(y_test,grid_predictions);
+
+print("The R_score value for best parameter {}:".format(grid.best_params_),r_score);
+
+table = pd.DataFrame.from_dict(re);
+
+print(table)
+
+#input params dynamic.
+age_input = float(input("Age:"));
+
+bmi_input = float(input("BMI:"));
+
+children_input = float(input("Children:"));
+
+sex_input = int(input("Sex 0 or 1:"));
+
+smoker_input = int(input("Smoker 0 or 1:"));
+
+future_input = [[age_input,bmi_input,children_input,sex_input,smoker_input]];
+
+#Ensures future input has the same scale as the training data., then predict insurance charges.s
+Future_Prediction = grid.predict(sc.transform(future_input));
+
+print("Future_Prediction:{}".format(Future_Prediction));
+
+
+
+
+
+
+
+

@@ -5,6 +5,7 @@
 |Support Vector Machine|Linear Algorithm|Logistic Algorithm|
 |Decision Tree|Multiple Linear Regression|Navies Bayes|
 |Random Forest|Polynomial Regression|KNN|
+|Boosting Algorithm Regression -<br />Ada Boost, XG Boosting, LG Boosting|||
 
 
 
@@ -66,7 +67,7 @@
 
 
 
-&#x20; 
+&#x20;
 
-&#x20;       
+&#x20;
 

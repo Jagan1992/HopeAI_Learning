@@ -1,0 +1,10 @@
+Cross-Validation Algorithm 
+
+Cross-validation is a technique used to test how well an AI model performs on new, unseen data by systematically rotating 
+which parts of the data are used for training and which are used for testing.
+
+Cross-Validation types :
+
+1) K-Fold Cross Validation
+    
+2) Stratified K-Fold Cross Validation
